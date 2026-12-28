@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Usage : ./labo demarrer | ad demarrer | ad 1 | reparer | arreter | zero
+set -euo pipefail
+cd "$(dirname "$0")"
+if [ -n "${CODESPACE_NAME:-}" ]; then
+  d="${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN:-app.github.dev}"
+  export URL_KEYCLOAK="https://${CODESPACE_NAME}-8080.${d}" URL_APPLI="https://${CODESPACE_NAME}-3000.${d}" URL_BASTION="https://${CODESPACE_NAME}-8085.${d}" URL_MIDPOINT="https://${CODESPACE_NAME}-8090.${d}" URL_FORGE="https://${CODESPACE_NAME}-8086.${d}" URL_GLPI="https://${CODESPACE_NAME}-8095.${d}"
+fi
+P=$(sed -n 's/^name: //p' docker-compose.yml)
+outil() { docker compose exec -T appli node outils.mjs "$@"; }
+mkdir -p ad/confiance
+case "${1:-}" in
+  demarrer) docker compose up -d --build; echo "Démarrage de Keycloak, patiente…"; outil attendre ;;
+  ad)
+    A="docker compose exec -T ad"
+    attend() { for _ in $(seq 60); do $A sh -c 'echo Admin-Labo-2027 | kinit -c /tmp/pret Administrator' >/dev/null 2>&1 && return 0; sleep 2; done; echo "Le domaine ne répond pas. Lance : docker compose --profile ad logs ad"; return 1; }
+    neuf() { $A rm -f /var/lib/samba/pret; docker compose --profile ad restart -t 5 ad >/dev/null 2>&1; attend; }
+    case "${2:-}" in
+      demarrer) docker compose --profile ad up -d --build ad ad-poste; echo "Création du domaine, compte une minute…"; attend && echo "Domaine entreprise.test prêt. Le serveur : ./labo ad terminal. Le poste d'un salarié : ./labo ad poste" ;;
+      terminal) docker compose exec ad bash ;;
+      poste) docker compose exec ad-poste bash ;;
+      services) $A bash /ad/outils/services.sh ;;
+      base) neuf && $A bash /ad/outils/base.sh >/dev/null && echo "Le domaine est comme à la fin du lab 5." ;;
+      abimer) neuf && $A bash /ad/outils/abimer.sh ;;
+      neuf) neuf && echo "Domaine vide, comme au premier jour." ;;
+      relier) docker compose up -d --build; docker compose restart keycloak >/dev/null 2>&1; outil attendre >/dev/null; outil ad preparer ;;
+      connecter) outil ad connecter "${@:3}" ;;
+      arreter) docker compose --profile ad stop ad ad-poste ;;
+      7) outil ad 7 ;;
+      [1-8]) $A bash /ad/outils/verifier.sh "$2" ;;
+      *) echo "Usage : ./labo ad demarrer | terminal | poste | 1 à 8 | services | relier | connecter awa MOT-DE-PASSE | abimer | base | neuf | arreter"; exit 1 ;;
+    esac ;;
+  reparer) outil reparer ;;
+  secret)
+    [[ "${2:-}" =~ ^[A-Za-z0-9._-]{8,}$ ]] || { echo "Donne le secret copié dans Keycloak : ./labo secret VALEUR"; exit 1; }
+    echo "CLIENT_SECRET=$2" > .env; docker compose up -d appli; outil attendre; echo "L'appli utilise le nouveau secret." ;;
+  arreter) docker compose --profile annuaire --profile pam --profile iga --profile ldap --profile ad --profile tickets --profile integration --profile migration stop ;;
+  zero) rm -f .env integration/{fiche.txt,forge.env,exceptions.txt} migration/{inventaire.csv,sauvegarde.json,fermeture.md}; for x in tickets/regles.csv rh/salaries.csv iga/rh/salaries.csv; do m=${x%/*}/modele.csv; [ ! -f $m ] || cp $m $x; done; docker compose --profile annuaire --profile pam --profile iga --profile ldap --profile ad --profile tickets --profile integration --profile migration down -v; docker compose up -d --build; outil attendre ;;
+  *) sed -n 2p "$0"; exit 1 ;;
+esac

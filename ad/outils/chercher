@@ -1,0 +1,4 @@
+#!/bin/bash
+# chercher '(filtre)' attribut attribut… : une recherche dans le domaine, depuis le serveur
+f=${1:?"Écris par exemple : chercher '(department=Compta)' sAMAccountName"}; shift
+ldbsearch -H /var/lib/samba/private/sam.ldb "$f" "${@:-sAMAccountName}" 2>/dev/null | grep -vE '^(#|ref:|$)' || true
