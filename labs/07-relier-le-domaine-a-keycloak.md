@@ -4,7 +4,7 @@
 
 Les salariés ouvrent les applis web avec leur mot de passe Windows. Keycloak lit AD, sans jamais le modifier.
 
-[Faire ce lab sur le site, avec les cases à cocher](https://jorel-labs.github.io/inside-iam/ad/lab-7/)
+[Faire ce lab sur le site, avec les cases à cocher](https://jorel-labs.github.io/inside-iam-active-directory/lab-7/)
 
 Durée : 40 min. Avant : Lab 5
 

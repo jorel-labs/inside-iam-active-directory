@@ -4,7 +4,7 @@
 
 Nadia, au support, doit remettre des mots de passe. Elle ne doit pas devenir administratrice pour autant.
 
-[Faire ce lab sur le site, avec les cases à cocher](https://jorel-labs.github.io/inside-iam/ad/lab-3/)
+[Faire ce lab sur le site, avec les cases à cocher](https://jorel-labs.github.io/inside-iam-active-directory/lab-3/)
 
 Durée : 30 min. Avant : Lab 2
 

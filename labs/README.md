@@ -2,8 +2,6 @@
 
 8 labs guidés sur l’annuaire de la plupart des entreprises : personnes, groupes, partages, délégation, Kerberos, comptes de service, liaison avec Keycloak, puis le nettoyage d’un vieux domaine.
 
-Version à cocher, avec chronomètre : https://jorel-labs.github.io/inside-iam/ad/
-
 ## Construire
 
 - [Lab 0 : Ouvrir le domaine](00-ouvrir-le-domaine.md), 10 min

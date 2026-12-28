@@ -4,7 +4,7 @@
 
 La compta doit écrire dans son dossier partagé. Les autres ne doivent même pas l’ouvrir.
 
-[Faire ce lab sur le site, avec les cases à cocher](https://jorel-labs.github.io/inside-iam/ad/lab-2/)
+[Faire ce lab sur le site, avec les cases à cocher](https://jorel-labs.github.io/inside-iam-active-directory/lab-2/)
 
 Durée : 35 min. Avant : Lab 1
 

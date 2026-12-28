@@ -4,7 +4,7 @@
 
 Des robots tournent avec de vieux comptes, parfois administrateurs. Tu fais l’inventaire et tu réduis le risque.
 
-[Faire ce lab sur le site, avec les cases à cocher](https://jorel-labs.github.io/inside-iam/ad/lab-6/)
+[Faire ce lab sur le site, avec les cases à cocher](https://jorel-labs.github.io/inside-iam-active-directory/lab-6/)
 
 Durée : 40 min. Avant : Lab 5
 
@@ -108,7 +108,7 @@ Set-ADUser svc-scan -KerberosEncryptionType AES128,AES256
 
 <details><summary>Tu changes le mot de passe d’un compte de service. Que peut-il casser ?</summary>
 
-Chaque serveur, tâche planifiée ou appli où l’ancien est écrit. On liste donc les usages avant, et on prépare le retour en arrière. Un coffre, comme dans les [labs PAM](https://jorel-labs.github.io/inside-iam/pam/), évite de recommencer à la main.
+Chaque serveur, tâche planifiée ou appli où l’ancien est écrit. On liste donc les usages avant, et on prépare le retour en arrière. Un coffre, comme dans les [labs PAM](https://jorel-labs.github.io/inside-iam-pam/), évite de recommencer à la main.
 
 </details>
 

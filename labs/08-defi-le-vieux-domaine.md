@@ -4,7 +4,7 @@
 
 Tu arrives dans une entreprise. L’AD a quinze ans, l’ancien administrateur est parti, et un audit commence lundi.
 
-[Faire ce lab sur le site, avec les cases à cocher](https://jorel-labs.github.io/inside-iam/ad/lab-8/)
+[Faire ce lab sur le site, avec les cases à cocher](https://jorel-labs.github.io/inside-iam-active-directory/lab-8/)
 
 Durée : 75 min
 

@@ -4,7 +4,7 @@
 
 Fixer une règle pour tous, une plus stricte pour les administrateurs, et traiter le ticket le plus fréquent du support.
 
-[Faire ce lab sur le site, avec les cases à cocher](https://jorel-labs.github.io/inside-iam/ad/lab-5/)
+[Faire ce lab sur le site, avec les cases à cocher](https://jorel-labs.github.io/inside-iam-active-directory/lab-5/)
 
 Durée : 30 min. Avant : Lab 4
 

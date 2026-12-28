@@ -2,7 +2,7 @@
 
 Démarrer un domaine Active Directory rien qu’à toi, et comprendre les mots de base.
 
-[Faire ce lab sur le site, avec les cases à cocher](https://jorel-labs.github.io/inside-iam/ad/lab-0/)
+[Faire ce lab sur le site, avec les cases à cocher](https://jorel-labs.github.io/inside-iam-active-directory/lab-0/)
 
 Durée : 10 min
 

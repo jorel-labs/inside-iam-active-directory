@@ -4,7 +4,7 @@
 
 Awa se connecte le matin, puis tout s’ouvre sans mot de passe. Tu regardes comment, puis tu répares deux pannes classiques.
 
-[Faire ce lab sur le site, avec les cases à cocher](https://jorel-labs.github.io/inside-iam/ad/lab-4/)
+[Faire ce lab sur le site, avec les cases à cocher](https://jorel-labs.github.io/inside-iam-active-directory/lab-4/)
 
 Durée : 40 min. Avant : Lab 3
 

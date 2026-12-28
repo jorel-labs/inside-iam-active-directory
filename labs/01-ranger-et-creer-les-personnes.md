@@ -4,7 +4,7 @@
 
 Le domaine est vide. Tu crées les rangements, puis sept personnes.
 
-[Faire ce lab sur le site, avec les cases à cocher](https://jorel-labs.github.io/inside-iam/ad/lab-1/)
+[Faire ce lab sur le site, avec les cases à cocher](https://jorel-labs.github.io/inside-iam-active-directory/lab-1/)
 
 Durée : 30 min. Avant : Lab 0
 
@@ -68,7 +68,7 @@ Sans `--userou`, le compte tombe dans `CN=Users`, un fourre-tout où l’on ne p
 
 <details><summary>Bon à savoir, ou si ça bloque</summary>
 
-`chercher` est un raccourci du labo pour une recherche LDAP. Les filtres sont ceux des [labs OpenLDAP](https://jorel-labs.github.io/inside-iam/ldap/).
+`chercher` est un raccourci du labo pour une recherche LDAP. Les filtres sont ceux des [labs OpenLDAP](https://jorel-labs.github.io/inside-iam-openldap/).
 
 </details>
 
